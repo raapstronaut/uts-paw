@@ -7,6 +7,7 @@ from sqlalchemy import select
 from sqlalchemy.exc import IntegrityError
 from sqlalchemy.orm import Session
 
+from .ai import SaranKategoriIn, SaranKategoriOut, saran_kategori
 from .database import get_db
 from .models import Barang, Kategori
 
@@ -146,3 +147,16 @@ def hapus_barang(id: int, db: DB):
 
     db.delete(barang)
     db.commit()
+
+@app.post("/ai/saran-kategori", response_model=SaranKategoriOut)
+async def rekomendasi_kategori(data: SaranKategoriIn, db: DB):
+    kategori = list(
+        db.scalars(select(Kategori.nama).order_by(Kategori.nama)).all()
+    )
+
+    if not kategori:
+        raise HTTPException(503, "Kategori belum tersedia")
+
+    db.rollback()
+
+    return await saran_kategori(data.judul, kategori)
