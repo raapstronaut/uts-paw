@@ -38,6 +38,15 @@ export function KoleksiProvider({ children }) {
     muat()
   }, [])
 
+  async function saranKategori(judul, signal) {
+    return request('/ai/saran-kategori', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ judul }),
+      signal,
+    })
+  }
+
   async function tambah(item) {
     const baru = await request('/barang', {
       method: 'POST',
@@ -67,7 +76,7 @@ export function KoleksiProvider({ children }) {
   }
 
   return (
-    <KoleksiContext.Provider value={{ items, loading, error, tambah, ubah, hapus }}>
+    <KoleksiContext.Provider value={{ items, loading, error, tambah, ubah, hapus, saranKategori }}>
       {children}
     </KoleksiContext.Provider>
   )
