@@ -8,6 +8,7 @@ import Tambah from './pages/Tambah.jsx'
 import Statistik from './pages/Statistik.jsx'
 import Tentang from './pages/Tentang.jsx'
 import TidakDitemukan from './pages/TidakDitemukan.jsx'
+import Edit from './pages/Edit.jsx'
 
 export default function App() {
   return (
@@ -17,6 +18,8 @@ export default function App() {
           <Route path="/" element={<Beranda />} />
           <Route path="/koleksi" element={<Koleksi />} />
           <Route path="/koleksi/:id" element={<Detail />} />
+          <Route path="/koleksi/:id" element={<Detail />} />
+          <Route path="/koleksi/:id/edit" element={<Edit />} />
           <Route path="/tambah" element={<Tambah />} />
           <Route path="/statistik" element={<Statistik />} />
           <Route path="/tentang" element={<Tentang />} />

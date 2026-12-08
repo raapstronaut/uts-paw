@@ -36,7 +36,7 @@ test('hide monitor ketika searching kabel LAN',async () => {
 test('menampilkan alert jika isi form tidak sesuai', async () => {
     buka('/tambah')
     await userEvent.click(screen.getByRole('button', { name: 'Simpan' }))
-    expect(screen.getByRole('alert')).toHaveTextContent('Judul wajib diisi, minimal 3 karakter')
+    expect(screen.getByRole('alert')).toHaveTextContent('Judul wajib diisi, minimal 2 karakter')
 })
 
 test('menampilkan kategori pada tabel statistika', async () => {
